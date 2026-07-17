@@ -1,0 +1,16 @@
+{
+  "name": "product-voting-system",
+  "version": "1.0.0",
+  "description": "Product Voting Platform - Vote on upcoming products",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../myapp && npm install",
+    "build": "cd myapp && npm run build",
+    "start": "cd backend && node server.js",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd myapp && npm start",
+    "render-build": "cd myapp && npm install && npm run build && cd ../backend && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

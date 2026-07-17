@@ -1,0 +1,1 @@
+const mongoose=require('mongoose');async function connectDB(){    await mongoose.connect(process.env.DB_URL,{    }).then(()=>{        console.log("connect to mongoose")    }).catch((err)=>{        console.error("Error connect to the mongoose",err)    });}module.exports=connectDB;

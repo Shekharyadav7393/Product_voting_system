@@ -1,0 +1,8 @@
+node_modules/
+backend/.env
+backend/node_modules/
+myapp/build/
+myapp/node_modules/
+uploads/
+*.log
+.DS_Store
