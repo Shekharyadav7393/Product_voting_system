@@ -132,11 +132,11 @@ const AdminPanel = ({ user, logout }) => {
                 </div>
               </div>
             )}
-            <table className="admin-table"><thead><tr><th>Title</th><th>Description</th><th>Created</th><th>Actions</th></tr></thead>
+            <div className="admin-table-wrapper"><table className="admin-table"><thead><tr><th>Title</th><th>Description</th><th>Created</th><th>Actions</th></tr></thead>
               <tbody>{(Array.isArray(categories)?categories:[]).map(c => (
                 <tr key={c._id}><td style={{fontWeight:600,color:'var(--text)'}}>{c.title}</td><td>{c.description||'-'}</td><td>{new Date(c.createdAt).toLocaleDateString()}</td>
                   <td style={{display:'flex',gap:6}}><button className="admin-btn edit" onClick={() => startEdit(c)}>Edit</button><button className="admin-btn delete" onClick={() => handleDelete(c._id)}>Delete</button></td></tr>
-              ))}</tbody></table>
+              ))}</tbody></table></div>
           </>)}
 
           {tab === 'subcategories' && !loading && (<>
@@ -158,11 +158,11 @@ const AdminPanel = ({ user, logout }) => {
                 </div>
               </div>
             )}
-            <table className="admin-table"><thead><tr><th>Title</th><th>Category</th><th>Description</th><th>Actions</th></tr></thead>
+            <div className="admin-table-wrapper"><table className="admin-table"><thead><tr><th>Title</th><th>Category</th><th>Description</th><th>Actions</th></tr></thead>
               <tbody>{(Array.isArray(subcategories)?subcategories:[]).map(s => (
                 <tr key={s._id}><td style={{fontWeight:600,color:'var(--text)'}}>{s.title}</td><td>{s.categoryId?.title||'-'}</td><td>{s.description||'-'}</td>
                   <td style={{display:'flex',gap:6}}><button className="admin-btn edit" onClick={() => startEdit(s)}>Edit</button><button className="admin-btn delete" onClick={() => handleDelete(s._id)}>Delete</button></td></tr>
-              ))}</tbody></table>
+              ))}</tbody></table></div>
           </>)}
 
           {tab === 'products' && !loading && (<>
@@ -177,11 +177,11 @@ const AdminPanel = ({ user, logout }) => {
                 <div className="admin-form-actions"><button className="admin-btn add" onClick={handleSave}>Update</button><button className="btn-secondary" onClick={() => setShowForm(false)}>Cancel</button></div>
               </div>
             )}
-            <table className="admin-table"><thead><tr><th>Name</th><th>Category</th><th>Status</th><th>Votes</th><th>Actions</th></tr></thead>
+            <div className="admin-table-wrapper"><table className="admin-table"><thead><tr><th>Name</th><th>Category</th><th>Status</th><th>Votes</th><th>Actions</th></tr></thead>
               <tbody>{(Array.isArray(products)?products:[]).map(p => (
                 <tr key={p._id}><td style={{fontWeight:600,color:'var(--text)'}}>{p.name}</td><td>{p.category?.title||'-'}</td><td><span className={`status ${p.status}`}>{p.status}</span></td><td>👍{p.upvotes} 👎{p.downvotes}</td>
                   <td style={{display:'flex',gap:6}}><button className="admin-btn edit" onClick={() => startEdit(p)}>Edit</button><button className="admin-btn delete" onClick={() => handleDelete(p._id)}>Delete</button></td></tr>
-              ))}</tbody></table>
+              ))}</tbody></table></div>
           </>)}
 
           {tab === 'comments' && !loading && (<>
